@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepcrest — AI-Powered Predictive Analytics Platform</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%2300e5a0'/><stop offset='100%' stop-color='%230ea5e9'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='%23050510'/><path d='M8 16 L16 8 L24 16 L16 20Z' fill='url(%23g)'/><path d='M16 20 L10 24 L16 28 L22 24Z' fill='url(%23g)' opacity='0.6'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #050510; --bg2: #0a0a1a; --bg3: #111128; --bg4: #1a1a3e;
+  --accent: #00e5a0; --accent2: #0ea5e9; --purple: #7c3aed;
+  --text: #e2e8f0; --text2: #94a3b8; --text3: #64748b;
+  --border: rgba(255,255,255,0.06);
+  --glow: 0 0 40px rgba(0,229,160,0.15);
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+h1,h2,h3,h4,h5,h6 { font-family: 'Syne', sans-serif; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; }
+input, textarea, select { font-family: inherit; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.page-hidden { display: none; }
+.page-visible { display: block; }
+
+/* ===== HEADER ===== */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(5,5,16,0.8); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s;
+}
+.header-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between; height: 72px;
+}
+.logo { display: flex; align-items: center; gap: 10px; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem; }
+.logo svg { width: 36px; height: 36px; }
+.logo span { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+nav { display: flex; align-items: center; gap: 32px; }
+nav a { color: var(--text2); font-size: 0.95rem; font-weight: 500; transition: color 0.3s; position: relative; }
+nav a:hover { color: var(--text); }
+nav a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent); transition: width 0.3s; }
+nav a:hover::after { width: 100%; }
+.btn-demo {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: var(--bg); padding: 10px 24px; border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+.btn-demo:hover { transform: translateY(-2px); box-shadow: var(--glow); }
+.hamburger { display: none; flex-direction: column; gap: 5px; background: none; padding: 8px; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--text); transition: 0.3s; }
+.mobile-menu {
+  display: none; position: fixed; top: 72px; left: 0; right: 0; bottom: 0;
+  background: rgba(5,5,16,0.97); backdrop-filter: blur(20px);
+  flex-direction: column; align-items: center; justify-content: center; gap: 32px; z-index: 999;
+}
+.mobile-menu a { font-size: 1.3rem; color: var(--text); font-weight: 600; }
+.mobile-menu .btn-demo { font-size: 1.1rem; padding: 14px 32px; }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden;
+  padding-top: 72px;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(0,229,160,0.08), transparent),
+    radial-gradient(ellipse 60% 50% at 80% 50%, rgba(14,165,233,0.06), transparent),
+    radial-gradient(ellipse 50% 40% at 20% 80%, rgba(124,58,237,0.05), transparent);
+}
+.hero-grid {
+  position: absolute; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent);
+}
+.hero-content { position: relative; z-index: 1; text-align: center; max-width: 800px; margin: 0 auto; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px; background: rgba(0,229,160,0.08);
+  border: 1px solid rgba(0,229,160,0.2); border-radius: 100px; padding: 6px 16px;
+  font-size: 0.85rem; color: var(--accent); font-weight: 500; margin-bottom: 24px;
+  animation: fadeUp 0.8s ease;
+}
+.hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+.hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 20px; animation: fadeUp 0.8s ease 0.1s both; }
+.hero h1 .gradient { background: linear-gradient(135deg, var(--accent), var(--accent2), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { font-size: clamp(1rem, 2vw, 1.25rem); color: var(--text2); max-width: 600px; margin: 0 auto 36px; animation: fadeUp 0.8s ease 0.2s both; }
+.hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.8s ease 0.3s both; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: var(--bg); padding: 14px 32px; border-radius: 12px; font-weight: 700; font-size: 1rem;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: var(--glow); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  color: var(--text); padding: 14px 32px; border-radius: 12px; font-weight: 600; font-size: 1rem;
+  transition: all 0.3s;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.12); }
+.hero-stats {
+  display: flex; justify-content: center; gap: 48px; margin-top: 64px;
+  animation: fadeUp 0.8s ease 0.4s both;
+}
+.hero-stats .stat { text-align: center; }
+.hero-stats .stat-val { font-family: 'Syne'; font-size: 2rem; font-weight: 800; color: var(--accent); }
+.hero-stats .stat-label { font-size: 0.85rem; color: var(--text3); margin-top: 4px; }
+@keyframes fadeUp { from { opacity:0; transform: translateY(24px); } to { opacity:1; transform: translateY(0); } }
+
+/* ===== SECTIONS ===== */
+section { padding: 100px 0; }
+.section-label {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 2px; color: var(--accent); margin-bottom: 16px;
+}
+.section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 16px; }
+.section-subtitle { color: var(--text2); font-size: 1.1rem; max-width: 600px; }
+.section-header { text-align: center; margin-bottom: 64px; }
+.section-header .section-subtitle { margin: 0 auto; }
+
+/* ===== FEATURES ===== */
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.feature-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border: 1px solid var(--border); border-radius: 16px; padding: 32px;
+  transition: all 0.4s; position: relative; overflow: hidden;
+}
+.feature-card:hover { border-color: rgba(0,229,160,0.2); transform: translateY(-4px); box-shadow: var(--glow); }
+.feature-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0;
+  transition: opacity 0.4s;
+}
+.feature-card:hover::before { opacity: 1; }
+.feature-icon {
+  width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, rgba(0,229,160,0.1), rgba(14,165,233,0.1));
+  margin-bottom: 20px; font-size: 1.4rem;
+}
+.feature-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+.feature-card p { color: var(--text2); font-size: 0.95rem; line-height: 1.7; }
+
+/* ===== DEMO ===== */
+#demo { background: var(--bg2); }
+.demo-container {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 20px;
+  overflow: hidden; max-width: 900px; margin: 0 auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+.demo-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px; border-bottom: 1px solid var(--border); background: var(--bg2);
+}
+.demo-dots { display: flex; gap: 8px; }
+.demo-dots span { width: 12px; height: 12px; border-radius: 50%; }
+.demo-dots span:nth-child(1) { background: #ef4444; }
+.demo-dots span:nth-child(2) { background: #eab308; }
+.demo-dots span:nth-child(3) { background: #22c55e; }
+.demo-toolbar-title { font-size: 0.85rem; color: var(--text3); font-weight: 500; }
+.demo-body { padding: 32px; }
+.demo-tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+.demo-tab {
+  padding: 8px 18px; border-radius: 8px; font-size: 0.85rem; font-weight: 600;
+  background: rgba(255,255,255,0.04); color: var(--text3); border: 1px solid transparent;
+  transition: all 0.3s;
+}
+.demo-tab:hover { color: var(--text); background: rgba(255,255,255,0.08); }
+.demo-tab.active { background: rgba(0,229,160,0.1); color: var(--accent); border-color: rgba(0,229,160,0.3); }
+.demo-query {
+  display: flex; gap: 12px; margin-bottom: 24px; align-items: center;
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 4px 4px 4px 20px;
+}
+.demo-query input {
+  flex: 1; background: none; border: none; color: var(--text); font-size: 0.95rem; outline: none;
+  min-width: 0;
+}
+.demo-query input::placeholder { color: var(--text3); }
+.demo-query button {
+  background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--bg);
+  padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.9rem;
+  white-space: nowrap; transition: transform 0.2s;
+}
+.demo-query button:hover { transform: scale(1.02); }
+.demo-result { min-height: 200px; }
+.demo-insight {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+  margin-bottom: 16px;
+}
+.demo-insight-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.demo-insight-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.demo-insight-title { font-family: 'Syne'; font-weight: 700; font-size: 0.95rem; }
+.demo-insight p { color: var(--text2); font-size: 0.9rem; line-height: 1.7; }
+.demo-chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.demo-chart-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.demo-chart-card h4 { font-family: 'Syne'; font-size: 0.85rem; color: var(--text3); margin-bottom: 8px; }
+.demo-bar-container { display: flex; flex-direction: column; gap: 8px; }
+.demo-bar-row { display: flex; align-items: center; gap: 8px; }
+.demo-bar-label { font-size: 0.75rem; color: var(--text3); width: 60px; text-align: right; }
+.demo-bar { height: 20px; border-radius: 4px; transition: width 1s ease; }
+.demo-metric { text-align: center; padding: 12px 0; }
+.demo-metric .val { font-family: 'Syne'; font-size: 2rem; font-weight: 800; color: var(--accent); }
+.demo-metric .label { font-size: 0.8rem; color: var(--text3); margin-top: 4px; }
+.demo-loading { display: flex; align-items: center; justify-content: center; height: 200px; }
+.demo-loading .spinner { width: 32px; height: 32px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== PRICING ===== */
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
+.pricing-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border: 1px solid var(--border); border-radius: 20px; padding: 36px; position: relative;
+  transition: all 0.4s;
+}
+.pricing-card:hover { transform: translateY(-4px); }
+.pricing-card.featured {
+  border-color: rgba(0,229,160,0.3);
+  background: linear-gradient(135deg, rgba(0,229,160,0.05), rgba(14,165,233,0.03));
+}
+.pricing-card.featured::before {
+  content: 'Most Popular'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: var(--bg); padding: 4px 16px; border-radius: 100px; font-size: 0.75rem; font-weight: 700;
+}
+.pricing-name { font-family: 'Syne'; font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+.pricing-desc { color: var(--text3); font-size: 0.9rem; margin-bottom: 20px; }
+.pricing-price { margin-bottom: 24px; }
+.pricing-price .amount { font-family: 'Syne'; font-size: 3rem; font-weight: 800; }
+.pricing-price .period { color: var(--text3); font-size: 0.9rem; }
+.pricing-features { list-style: none; margin-bottom: 32px; }
+.pricing-features li { padding: 8px 0; color: var(--text2); font-size: 0.95rem; display: flex; align-items: center; gap: 10px; }
+.pricing-features li::before { content: '✓'; color: var(--accent); font-weight: 700; }
+.pricing-btn {
+  width: 100%; padding: 14px; border-radius: 12px; font-weight: 700; font-size: 1rem;
+  transition: all 0.3s; text-align: center;
+}
+.pricing-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--bg); }
+.pricing-btn.primary:hover { box-shadow: var(--glow); transform: translateY(-2px); }
+.pricing-btn.secondary { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text); }
+.pricing-btn.secondary:hover { background: rgba(255,255,255,0.08); }
+
+/* ===== CREATOR ===== */
+#about { background: var(--bg2); }
+.creator-card {
+  display: flex; gap: 48px; align-items: center; max-width: 900px; margin: 0 auto;
+  background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border: 1px solid var(--border); border-radius: 24px; padding: 48px;
+}
+.creator-avatar {
+  flex-shrink: 0; width: 200px; height: 200px; border-radius: 20px; overflow: hidden;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.creator-avatar-text { font-family: 'Syne'; font-size: 4rem; font-weight: 800; color: var(--bg); }
+.creator-info h3 { font-size: 1.8rem; font-weight: 800; margin-bottom: 4px; }
+.creator-role { color: var(--accent); font-weight: 600; font-size: 0.95rem; margin-bottom: 16px; }
+.creator-bio { color: var(--text2); line-height: 1.8; font-size: 0.95rem; margin-bottom: 20px; }
+.creator-contact { display: flex; gap: 16px; flex-wrap: wrap; }
+.creator-contact a {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--text3); font-size: 0.85rem; transition: color 0.3s;
+}
+.creator-contact a:hover { color: var(--accent); }
+
+/* ===== CONTACT ===== */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; max-width: 1000px; margin: 0 auto; }
+.contact-info h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 16px; }
+.contact-info p { color: var(--text2); line-height: 1.8; margin-bottom: 24px; }
+.contact-detail { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+.contact-detail-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(0,229,160,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--accent); }
+.contact-detail-text .label { font-size: 0.8rem; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; }
+.contact-detail-text .value { color: var(--text); font-weight: 500; }
+.contact-form-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border: 1px solid var(--border); border-radius: 20px; padding: 36px;
+}
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text2); margin-bottom: 8px; }
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px 16px; color: var(--text); font-size: 0.95rem; outline: none;
+  transition: border-color 0.3s;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--accent); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-submit {
+  width: 100%; padding: 14px; border-radius: 12px; font-weight: 700; font-size: 1rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--bg);
+  transition: all 0.3s;
+}
+.form-submit:hover { box-shadow: var(--glow); transform: translateY(-2px); }
+
+/* ===== FOOTER ===== */
+footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 64px 0 24px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+.footer-brand p { color: var(--text3); font-size: 0.9rem; line-height: 1.7; margin-top: 16px; max-width: 300px; }
+.footer-col h4 { font-family: 'Syne'; font-weight: 700; font-size: 0.95rem; margin-bottom: 16px; color: var(--text); }
+.footer-col a { display: block; color: var(--text3); font-size: 0.9rem; padding: 4px 0; transition: color 0.3s; }
+.footer-col a:hover { color: var(--accent); }
+.footer-bottom {
+  border-top: 1px solid var(--border); padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+}
+.footer-bottom p { color: var(--text3); font-size: 0.85rem; }
+.footer-socials { display: flex; gap: 12px; }
+.footer-socials a {
+  width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.04);
+  display: flex; align-items: center; justify-content: center; color: var(--text3);
+  transition: all 0.3s; font-size: 0.9rem;
+}
+.footer-socials a:hover { background: rgba(0,229,160,0.1); color: var(--accent); }
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+  z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 20px;
+  padding: 40px; max-width: 500px; width: 100%; position: relative;
+  transform: translateY(20px) scale(0.95); transition: transform 0.3s;
+}
+.modal-overlay.open .modal { transform: translateY(0) scale(1); }
+.modal-close {
+  position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.06);
+  width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center;
+  justify-content: center; color: var(--text3); font-size: 1.2rem; transition: all 0.3s;
+}
+.modal-close:hover { background: rgba(255,255,255,0.12); color: var(--text); }
+.modal h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; }
+.modal p { color: var(--text3); font-size: 0.9rem; margin-bottom: 24px; }
+.modal-success { text-align: center; padding: 24px 0; }
+.modal-success .checkmark {
+  width: 64px; height: 64px; border-radius: 50%; background: rgba(0,229,160,0.1);
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;
+  font-size: 2rem; color: var(--accent);
+}
+.modal-success h3 { color: var(--accent); }
+
+/* ===== LEGAL PAGES ===== */
+.legal-page { padding-top: 120px; padding-bottom: 80px; min-height: 100vh; }
+.legal-page h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 8px; }
+.legal-page .last-updated { color: var(--text3); font-size: 0.9rem; margin-bottom: 40px; }
+.legal-content { max-width: 800px; }
+.legal-content h2 { font-size: 1.4rem; font-weight: 700; margin: 32px 0 12px; color: var(--accent); }
+.legal-content p { color: var(--text2); line-height: 1.8; margin-bottom: 16px; }
+.legal-content ul { list-style: disc; padding-left: 24px; margin-bottom: 16px; }
+.legal-content li { color: var(--text2); line-height: 1.8; margin-bottom: 8px; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 600; margin-bottom: 32px; cursor: pointer; transition: gap 0.3s; }
+.back-link:hover { gap: 10px; }
+
+/* ===== CTA BANNER ===== */
+.cta-banner {
+  background: linear-gradient(135deg, rgba(0,229,160,0.08), rgba(14,165,233,0.05), rgba(124,58,237,0.05));
+  border: 1px solid rgba(0,229,160,0.15); border-radius: 24px; padding: 64px 48px;
+  text-align: center; max-width: 800px; margin: 0 auto;
+}
+.cta-banner h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800; margin-bottom: 16px; }
+.cta-banner p { color: var(--text2); max-width: 500px; margin: 0 auto 32px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .creator-card { flex-direction: column; text-align: center; padding: 32px; }
+  .creator-contact { justify-content: center; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .demo-chart-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 32px; }
+}
+@media (max-width: 768px) {
+  nav { display: none; }
+  .hamburger { display: flex; }
+  .mobile-menu.open { display: flex; }
+  .hero-stats { flex-direction: column; gap: 20px; }
+  section { padding: 64px 0; }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .cta-banner { padding: 40px 24px; }
+  .creator-avatar { width: 150px; height: 150px; }
+  .creator-avatar-text { font-size: 3rem; }
+}
+@media (max-width: 480px) {
+  .header-inner { height: 60px; }
+  .logo { font-size: 1.2rem; }
+  .logo svg { width: 28px; height: 28px; }
+  .hero-buttons { flex-direction: column; align-items: center; }
+  .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+  .demo-query { flex-direction: column; padding: 12px; }
+  .demo-query button { width: 100%; }
+  .demo-tabs { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="header-inner">
+    <a href="#" class="logo" onclick="showPage('home'); return false;">
+      <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00e5a0"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient></defs>
+        <path d="M8 18 L18 6 L28 18 L18 23Z" fill="url(#lg)"/>
+        <path d="M18 23 L11 28 L18 33 L25 28Z" fill="url(#lg)" opacity="0.6"/>
+      </svg>
+      <span>Deepcrest</span>
+    </a>
+    <nav id="desktopNav">
+      <a href="#" onclick="showPage('home'); scrollTo('hero'); return false;">Home</a>
+      <a href="#" onclick="showPage('home'); scrollTo('about'); return false;">About Us</a>
+      <a href="#" onclick="showPage('home'); scrollTo('contact'); return false;">Contact Us</a>
+      <button class="btn-demo" onclick="openModal('Request a Demo')">Request a Demo</button>
+    </nav>
+    <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('home'); scrollTo('hero'); closeMobile(); return false;">Home</a>
+  <a href="#" onclick="showPage('home'); scrollTo('about'); closeMobile(); return false;">About Us</a>
+  <a href="#" onclick="showPage('home'); scrollTo('contact'); closeMobile(); return false;">Contact Us</a>
+  <button class="btn-demo" onclick="openModal('Request a Demo'); closeMobile();">Request a Demo</button>
+</div>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="homePage">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="container hero-content">
+    <div class="hero-badge">Now Live on Product Hunt</div>
+    <h1>Unlock Hidden Patterns.<br><span class="gradient">Decide with Confidence.</span></h1>
+    <p>Deepcrest is an AI-powered predictive analytics platform that transforms your raw business data into actionable intelligence — so you can forecast smarter, act faster, and grow fearlessly.</p>
+    <div class="hero-buttons">
+      <a href="https://www.producthunt.com/" target="_blank" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        View on Product Hunt
+      </a>
+      <a href="#about" onclick="scrollTo('about'); return false;" class="btn-secondary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        About Us
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-val">98.7%</div><div class="stat-label">Prediction Accuracy</div></div>
+      <div class="stat"><div class="stat-val">3.2s</div><div class="stat-label">Avg. Insight Time</div></div>
+      <div class="stat"><div class="stat-val">500+</div><div class="stat-label">Data Integrations</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">◆ Core Capabilities</div>
+      <h2 class="section-title">Intelligence That Runs Deep</h2>
+      <p class="section-subtitle">Six powerful AI modules working in harmony to surface insights your competitors will never see.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔮</div>
+        <h3>Predictive Forecasting</h3>
+        <p>Deep learning models analyze historical patterns to forecast revenue, churn, demand, and market shifts with up to 98.7% accuracy.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>Anomaly Detection</h3>
+        <p>Real-time monitoring flags unusual patterns before they become problems — from fraud detection to operational irregularities.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3>Natural Language Queries</h3>
+        <p>Ask questions in plain English. "Why did Q3 sales dip in EMEA?" — and get instant, data-backed explanations with charts.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Auto-Generated Reports</h3>
+        <p>Schedule weekly or monthly intelligence briefs. Deepcrest compiles, analyzes, and narrates your data story automatically.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>Decision Intelligence</h3>
+        <p>Simulate "what-if" scenarios before committing resources. Model pricing changes, market entries, or budget reallocations risk-free.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔗</div>
+        <h3>500+ Integrations</h3>
+        <p>Connect Salesforce, HubSpot, Google Analytics, Snowflake, BigQuery, and hundreds more — unified in a single intelligence layer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">◆ Interactive Demo</div>
+      <h2 class="section-title">See Deepcrest in Action</h2>
+      <p class="section-subtitle">Try our AI analytics engine with sample data. Select a module and run a query.</p>
+    </div>
+    <div class="demo-container">
+      <div class="demo-toolbar">
+        <div class="demo-dots"><span></span><span></span><span></span></div>
+        <div class="demo-toolbar-title">deepcrest — analytics console</div>
+        <div style="width:60px"></div>
+      </div>
+      <div class="demo-body">
+        <div class="demo-tabs">
+          <button class="demo-tab active" onclick="switchDemoTab(this, 'forecast')">Forecasting</button>
+          <button class="demo-tab" onclick="switchDemoTab(this, 'anomaly')">Anomaly Detection</button>
+          <button class="demo-tab" onclick="switchDemoTab(this, 'nlq')">NL Query</button>
+        </div>
+        <div class="demo-query">
+          <input type="text" id="demoInput" placeholder="e.g. Forecast Q3 revenue for North America..." value="Forecast Q3 revenue for North America">
+          <button onclick="runDemo()">Analyze →</button>
+        </div>
+        <div class="demo-result" id="demoResult">
+          <div style="display:flex;align-items:center;justify-content:center;height:180px;color:var(--text3);font-size:0.95rem;">
+            Click <strong style="color:var(--accent);margin:0 6px;">Analyze</strong> to run the AI engine on sample data
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">◆ Plans & Pricing</div>
+      <h2 class="section-title">Scale as You Grow</h2>
+      <p class="section-subtitle">Start free. Upgrade when your data demands it.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-name">Starter</div>
+        <div class="pricing-desc">For individuals and small teams exploring AI analytics.</div>
+        <div class="pricing-price"><span class="amount">$0</span><span class="period"> / month</span></div>
+        <ul class="pricing-features">
+          <li>Up to 10,000 data rows</li>
+          <li>3 integrations</li>
+          <li>Basic forecasting</li>
+          <li>Community support</li>
+        </ul>
+        <button class="pricing-btn secondary" onclick="openModal('Starter Plan')">Get Started</button>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-name">Professional</div>
+        <div class="pricing-desc">For growing teams that need deeper insights at scale.</div>
+        <div class="pricing-price"><span class="amount">$79</span><span class="period"> / month</span></div>
+        <ul class="pricing-features">
+          <li>Unlimited data rows</li>
+          <li>50 integrations</li>
+          <li>Advanced AI modules</li>
+          <li>Priority support</li>
+          <li>Custom dashboards</li>
+        </ul>
+        <button class="pricing-btn primary" onclick="openModal('Professional Plan')">Get Started</button>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-name">Enterprise</div>
+        <div class="pricing-desc">For organizations requiring full-scale decision intelligence.</div>
+        <div class="pricing-price"><span class="amount">$249</span><span class="period"> / month</span></div>
+        <ul class="pricing-features">
+          <li>Everything in Professional</li>
+          <li>Unlimited integrations</li>
+          <li>Dedicated AI models</li>
+          <li>SSO & SOC 2 compliance</li>
+          <li>24/7 dedicated support</li>
+        </ul>
+        <button class="pricing-btn secondary" onclick="openModal('Enterprise Plan')">Contact Sales</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / CREATOR -->
+<section id="about">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">◆ Meet the Creator</div>
+      <h2 class="section-title">The Mind Behind Deepcrest</h2>
+    </div>
+    <div class="creator-card">
+      <div class="creator-avatar">
+        <div class="creator-avatar-text">WG</div>
+      </div>
+      <div class="creator-info">
+        <h3>Washington Gitonga</h3>
+        <div class="creator-role">Founder & Chief Executive Officer</div>
+        <p class="creator-bio">Washington Gitonga is the visionary founder and CEO of Deepcrest, bringing over a decade of experience in artificial intelligence, machine learning, and enterprise software development. Based in Nairobi, Kenya, Washington has been at the forefront of leveraging AI to solve complex business challenges across emerging markets and beyond. His journey began with a deep fascination for pattern recognition and predictive modeling, which led him to build tools that democratize access to advanced analytics for organizations of all sizes. Before founding Deepcrest, Washington worked with leading technology firms across East Africa, helping businesses harness the power of data to drive growth and operational efficiency. He holds a strong belief that AI should be accessible, transparent, and ethical — principles deeply embedded in every aspect of Deepcrest's platform. Under his leadership, Deepcrest has grown from a bold idea into a comprehensive AI analytics solution trusted by forward-thinking teams worldwide. When not building the future of business intelligence, Washington mentors aspiring tech entrepreneurs and contributes to open-source AI initiatives. His mission is simple yet profound: empower every organization to make decisions backed by deep, actionable intelligence.</p>
+        <div class="creator-contact">
+          <a href="mailto:washington@deepcrest.co.in">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,4 12,13 2,4"/></svg>
+            washington@deepcrest.co.in
+          </a>
+          <a href="tel:+254731119762">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            +254 731 119 762
+          </a>
+          <a>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Nairobi, Kenya
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">◆ Get in Touch</div>
+      <h2 class="section-title">Let's Talk</h2>
+      <p class="section-subtitle">Have questions? Want a custom demo? Reach out — we'd love to hear from you.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Contact Information</h3>
+        <p>We're here to help you unlock the full potential of your data. Reach out through any of these channels or fill out the form.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,4 12,13 2,4"/></svg>
+          </div>
+          <div class="contact-detail-text">
+            <div class="label">Email</div>
+            <div class="value">washington@deepcrest.co.in</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div class="contact-detail-text">
+            <div class="label">Phone</div>
+            <div class="value">+254 731 119 762</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contact-detail-text">
+            <div class="label">Address</div>
+            <div class="value">Ongata Rongai Aperton Apartments<br>Nairobi, Central 00511, KE</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-card">
+        <form onsubmit="submitContactForm(event)">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="john@company.com" required>
+          </div>
+          <div class="form-group">
+            <label>Company</label>
+            <input type="text" placeholder="Acme Inc.">
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell us how we can help..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Message</button>
+        </form>
+        <div id="contactSuccess" style="display:none;">
+          <div class="modal-success">
+            <div class="checkmark">✓</div>
+            <h3>Thank you!</h3>
+            <p style="color:var(--text2);margin-top:8px;">We'll inform you shortly. Our team will get back to you within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="container">
+    <div class="cta-banner">
+      <h2>Ready to Unlock Deep Intelligence?</h2>
+      <p>Join 500+ teams already making smarter decisions with Deepcrest's AI-powered analytics.</p>
+      <button class="btn-primary" onclick="openModal('Get Early Access')">
+        Get Early Access
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+</div><!-- end homePage -->
+
+<!-- ===== PRIVACY POLICY PAGE ===== -->
+<div id="privacyPage" class="page-hidden">
+  <div class="container legal-page">
+    <a class="back-link" onclick="showPage('home')">← Back to Home</a>
+    <h1>Privacy Policy</h1>
+    <p class="last-updated">Last updated: May 26, 2026</p>
+    <div class="legal-content">
+      <h2>1. Introduction</h2>
+      <p>Deepcrest ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our AI-powered predictive analytics platform and visit our website at deepcrest.co.in (collectively, the "Service").</p>
+
+      <h2>2. Information We Collect</h2>
+      <p>We collect information that you provide directly to us, including:</p>
+      <ul>
+        <li><strong>Account Information:</strong> When you create an account, we collect your name, email address, company name, and password.</li>
+        <li><strong>Usage Data:</strong> We collect data about how you interact with our Service, including queries made, dashboards created, and features accessed.</li>
+        <li><strong>Business Data:</strong> Data you upload or connect to Deepcrest for analysis purposes. This data remains your property at all times.</li>
+        <li><strong>Communication Data:</strong> When you contact us, we collect the content of your messages, your email address, and any other information you voluntarily provide.</li>
+        <li><strong>Device & Log Data:</strong> IP address, browser type, operating system, referring URLs, and access timestamps.</li>
+      </ul>
+
+      <h2>3. How We Use Your Information</h2>
+      <p>We use the collected information to provide, maintain, and improve our Service; process and analyze your business data using our AI models; send you technical notices, updates, and administrative messages; respond to your inquiries and provide customer support; detect, prevent, and address technical issues and security threats; and comply with legal obligations.</p>
+
+      <h2>4. Data Processing & AI</h2>
+      <p>Our AI models process your business data solely to generate predictions, insights, and analytics results for your use. We do not use your business data to train our general AI models. Your data is processed in isolated environments and is never shared with other customers or third parties for their benefit.</p>
+
+      <h2>5. Data Sharing & Disclosure</h2>
+      <p>We do not sell your personal information. We may share information with trusted service providers who assist us in operating the Service (e.g., cloud hosting, payment processing), subject to confidentiality obligations. We may also disclose information if required by law, court order, or governmental authority, or if we believe disclosure is necessary to protect our rights, your safety, or the safety of others.</p>
+
+      <h2>6. Data Security</h2>
+      <p>We implement industry-standard security measures including AES-256 encryption at rest, TLS 1.3 encryption in transit, SOC 2 Type II compliance, regular security audits and penetration testing, and role-based access controls. Despite these measures, no method of transmission over the Internet is 100% secure, and we cannot guarantee absolute security.</p>
+
+      <h2>7. Data Retention</h2>
+      <p>We retain your information for as long as your account is active or as needed to provide services. You may request deletion of your data at any time by contacting us at washington@deepcrest.co.in. Upon account termination, we will delete or anonymize your business data within 30 days, unless retention is required by law.</p>
+
+      <h2>8. Your Rights</h2>
+      <p>Depending on your jurisdiction, you may have the right to access the personal information we hold about you; request correction of inaccurate data; request deletion of your data; object to or restrict certain processing activities; data portability; and withdraw consent where processing is based on consent.</p>
+
+      <h2>9. Cookies & Tracking</h2>
+      <p>We use essential cookies required for Service functionality, analytics cookies to understand usage patterns, and preference cookies to remember your settings. You can control cookie settings through your browser preferences.</p>
+
+      <h2>10. International Data Transfers</h2>
+      <p>Your data may be processed in countries other than your country of residence. We ensure appropriate safeguards are in place for international transfers, including standard contractual clauses and adequacy decisions where applicable.</p>
+
+      <h2>11. Children's Privacy</h2>
+      <p>Our Service is not directed to individuals under 18. We do not knowingly collect personal information from children. If you become aware that a child has provided us with personal information, please contact us.</p>
+
+      <h2>12. Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time. We will notify you of material changes by posting the updated policy on our website and updating the "Last updated" date. Continued use of the Service after changes constitutes acceptance of the updated policy.</p>
+
+      <h2>13. Contact Us</h2>
+      <p>For questions about this Privacy Policy, contact us at: washington@deepcrest.co.in or write to Deepcrest, Ongata Rongai Aperton Apartments, Nairobi, Central 00511, KE.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TERMS PAGE ===== -->
+<div id="termsPage" class="page-hidden">
+  <div class="container legal-page">
+    <a class="back-link" onclick="showPage('home')">← Back to Home</a>
+    <h1>Terms & Conditions</h1>
+    <p class="last-updated">Last updated: May 26, 2026</p>
+    <div class="legal-content">
+      <h2>1. Acceptance of Terms</h2>
+      <p>By accessing or using the Deepcrest platform and services ("Service"), you agree to be bound by these Terms and Conditions ("Terms"). If you do not agree to these Terms, do not use the Service. These Terms constitute a legally binding agreement between you and Deepcrest ("Company," "we," "our," or "us").</p>
+
+      <h2>2. Description of Service</h2>
+      <p>Deepcrest provides an AI-powered predictive analytics and decision intelligence platform that enables users to analyze business data, generate forecasts, detect anomalies, and derive actionable insights. The Service is provided on a software-as-a-service (SaaS) basis.</p>
+
+      <h2>3. Account Registration</h2>
+      <p>To use the Service, you must create an account and provide accurate, complete information. You are responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account. You must immediately notify us of any unauthorized use of your account.</p>
+
+      <h2>4. Subscription & Payment</h2>
+      <p>The Service offers multiple subscription tiers (Starter, Professional, Enterprise). Paid subscriptions are billed in advance on a monthly or annual basis. All fees are non-refundable unless otherwise stated. We reserve the right to modify pricing with 30 days' prior notice. Failure to pay may result in suspension or termination of your account.</p>
+
+      <h2>5. Your Data</h2>
+      <p>You retain all ownership rights to the data you upload or connect to the Service ("Your Data"). By using the Service, you grant us a limited, non-exclusive license to process Your Data solely to provide the Service. We will not use Your Data for any other purpose, including training general-purpose AI models. You are responsible for ensuring you have the right to use and share any data you provide.</p>
+
+      <h2>6. Intellectual Property</h2>
+      <p>The Service, including its AI models, algorithms, software, user interface, documentation, and all related intellectual property, is owned by Deepcrest and protected by applicable intellectual property laws. You may not copy, modify, distribute, reverse-engineer, or create derivative works based on the Service.</p>
+
+      <h2>7. Acceptable Use</h2>
+      <p>You agree not to use the Service to violate any applicable laws or regulations; infringe upon the rights of others; upload malicious code, viruses, or harmful content; attempt to gain unauthorized access to any part of the Service; use automated means to scrape or extract data from the Service; or resell, sublicense, or redistribute the Service without written consent.</p>
+
+      <h2>8. AI-Generated Outputs</h2>
+      <p>The predictions, insights, and recommendations generated by the Service ("Outputs") are provided for informational purposes only. Outputs are based on the data provided and the capabilities of our AI models. We do not guarantee the accuracy, completeness, or reliability of any Outputs. You should not rely solely on Outputs for critical business decisions without independent verification.</p>
+
+      <h2>9. Service Availability</h2>
+      <p>We strive to maintain 99.9% uptime but do not guarantee uninterrupted access. We may temporarily suspend the Service for maintenance, updates, or security reasons. We will provide reasonable notice for planned maintenance when possible.</p>
+
+      <h2>10. Limitation of Liability</h2>
+      <p>To the maximum extent permitted by law, Deepcrest shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, data, or business opportunities, arising from your use of the Service. Our total liability shall not exceed the amount paid by you for the Service in the twelve months preceding the claim.</p>
+
+      <h2>11. Indemnification</h2>
+      <p>You agree to indemnify and hold harmless Deepcrest, its officers, directors, employees, and agents from any claims, damages, losses, or expenses arising from your use of the Service, violation of these Terms, or infringement of any third-party rights.</p>
+
+      <h2>12. Termination</h2>
+      <p>Either party may terminate these Terms at any time. You may cancel your subscription through your account settings. We may terminate or suspend your access immediately, without notice, if you violate these Terms. Upon termination, your right to use the Service ceases, and we will delete Your Data within 30 days unless required by law to retain it.</p>
+
+      <h2>13. Modifications</h2>
+      <p>We reserve the right to modify these Terms at any time. Material changes will be communicated via email or through the Service at least 30 days in advance. Continued use of the Service after changes take effect constitutes acceptance of the revised Terms.</p>
+
+      <h2>14. Governing Law</h2>
+      <p>These Terms are governed by the laws of the Republic of Kenya. Any disputes arising from these Terms shall be resolved through binding arbitration in Nairobi, Kenya, unless otherwise required by applicable law.</p>
+
+      <h2>15. Contact</h2>
+      <p>For questions about these Terms, contact us at: washington@deepcrest.co.in or write to Deepcrest, Ongata Rongai Aperton Apartments, Nairobi, Central 00511, KE.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo" onclick="showPage('home'); return false;">
+          <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00e5a0"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient></defs>
+            <path d="M8 18 L18 6 L28 18 L18 23Z" fill="url(#lg2)"/>
+            <path d="M18 23 L11 28 L18 33 L25 28Z" fill="url(#lg2)" opacity="0.6"/>
+          </svg>
+          <span>Deepcrest</span>
+        </a>
+        <p>AI-powered predictive analytics platform helping businesses unlock hidden patterns and make smarter decisions.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#features" onclick="showPage('home'); scrollTo('features'); return false;">Features</a>
+        <a href="#demo" onclick="showPage('home'); scrollTo('demo'); return false;">Demo</a>
+        <a href="#pricing" onclick="showPage('home'); scrollTo('pricing'); return false;">Pricing</a>
+        <a href="https://www.producthunt.com/" target="_blank">Product Hunt</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#about" onclick="showPage('home'); scrollTo('about'); return false;">About Us</a>
+        <a href="#contact" onclick="showPage('home'); scrollTo('contact'); return false;">Contact</a>
+        <a href="#" onclick="openModal('Careers Inquiry')">Careers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#" onclick="showPage('privacy'); return false;">Privacy Policy</a>
+        <a href="#" onclick="showPage('terms'); return false;">Terms & Conditions</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Deepcrest. All rights reserved. Built with ♥ in Nairobi, Kenya.</p>
+      <div class="footer-socials">
+        <a href="#" aria-label="Twitter/X">𝕏</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalForm">
+      <h3 id="modalTitle">Request a Demo</h3>
+      <p>Fill in your details and we'll get back to you shortly.</p>
+      <form onsubmit="submitModal(event)">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" placeholder="John Doe" required>
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" placeholder="john@company.com" required>
+        </div>
+        <div class="form-group">
+          <label>Company</label>
+          <input type="text" placeholder="Acme Inc.">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us about your needs..." rows="3"></textarea>
+        </div>
+        <button type="submit" class="form-submit">Submit</button>
+      </form>
+    </div>
+    <div id="modalSuccess" style="display:none;">
+      <div class="modal-success">
+        <div class="checkmark">✓</div>
+        <h3>We'll Inform You!</h3>
+        <p style="color:var(--text2);margin-top:8px;">Thank you for your interest. Our team will reach out to you within 24 hours.</p>
+        <button class="btn-primary" style="margin-top:20px;" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== PAGE ROUTING =====
+function showPage(page) {
+  document.getElementById('homePage').className = page === 'home' ? 'page-visible' : 'page-hidden';
+  document.getElementById('privacyPage').className = page === 'privacy' ? 'page-visible' : 'page-hidden';
+  document.getElementById('termsPage').className = page === 'terms' ? 'page-visible' : 'page-hidden';
+  if (page !== 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function scrollTo(id) {
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+// ===== MOBILE MENU =====
+function toggleMobileMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMobile() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ===== MODAL =====
+function openModal(title) {
+  document.getElementById('modalTitle').textContent = title || 'Request a Demo';
+  document.getElementById('modalForm').style.display = 'block';
+  document.getElementById('modalSuccess').style.display = 'none';
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function submitModal(e) {
+  e.preventDefault();
+  document.getElementById('modalForm').style.display = 'none';
+  document.getElementById('modalSuccess').style.display = 'block';
+}
+
+// ===== CONTACT FORM =====
+function submitContactForm(e) {
+  e.preventDefault();
+  e.target.style.display = 'none';
+  document.getElementById('contactSuccess').style.display = 'block';
+}
+
+// ===== DEMO ENGINE =====
+let currentDemoTab = 'forecast';
+const demoData = {
+  forecast: {
+    queries: ['Forecast Q3 revenue for North America', 'Predict monthly churn rate next quarter', 'Project inventory demand for December'],
+    results: [
+      {
+        title: 'Revenue Forecast — North America Q3',
+        text: 'Based on 24-month historical analysis and current pipeline data, Deepcrest predicts Q3 revenue of $4.2M (±$180K) for North America. This represents a 12.3% increase over Q2, driven primarily by enterprise segment growth.',
+        bars: [
+          { label: 'Q1', value: 65, color: '#00e5a0' },
+          { label: 'Q2', value: 75, color: '#0ea5e9' },
+          { label: 'Q3*', value: 85, color: '#7c3aed' },
+        ],
+        metric: { val: '$4.2M', label: 'Projected Revenue' },
+        confidence: '94.2%'
+      },
+      {
+        title: 'Churn Rate Prediction — Next Quarter',
+        text: 'AI analysis of 15,000+ customer signals indicates a projected churn rate of 3.8% for next quarter, down from 4.5% this quarter. Key risk segments identified: SMB accounts with <3 monthly logins.',
+        bars: [
+          { label: 'Low', value: 30, color: '#22c55e' },
+          { label: 'Med', value: 55, color: '#eab308' },
+          { label: 'High', value: 15, color: '#ef4444' },
+        ],
+        metric: { val: '3.8%', label: 'Predicted Churn' },
+        confidence: '91.7%'
+      },
+      {
+        title: 'Inventory Demand — December Projection',
+        text: 'Seasonal pattern analysis combined with real-time market signals projects a 34% spike in demand for top SKUs in December. Recommended: increase safety stock by 28% starting November 1.',
+        bars: [
+          { label: 'Oct', value: 50, color: '#00e5a0' },
+          { label: 'Nov', value: 65, color: '#0ea5e9' },
+          { label: 'Dec*', value: 95, color: '#7c3aed' },
+        ],
+        metric: { val: '+34%', label: 'Demand Surge' },
+        confidence: '89.5%'
+      }
+    ]
+  },
+  anomaly: {
+    queries: ['Scan transactions for fraud patterns', 'Detect unusual server traffic spikes', 'Find outliers in customer support tickets'],
+    results: [
+      {
+        title: 'Fraud Pattern Detection — Last 72 Hours',
+        text: '3 anomalous transaction clusters identified. Cluster A (17 transactions, $23K total) shows velocity patterns consistent with card-testing behavior originating from 2 IP ranges. Immediate review recommended.',
+        bars: [
+          { label: 'Normal', value: 88, color: '#22c55e' },
+          { label: 'Suspect', value: 9, color: '#eab308' },
+          { label: 'Critical', value: 3, color: '#ef4444' },
+        ],
+        metric: { val: '3', label: 'Anomalies Found' },
+        confidence: '96.1%'
+      },
+      {
+        title: 'Traffic Anomaly — Server Cluster B',
+        text: 'Unusual 340% traffic spike detected on /api/v2/auth endpoint between 02:00-04:00 UTC. Pattern matches credential-stuffing attack signatures. Auto-mitigation engaged; rate limiting applied.',
+        bars: [
+          { label: 'Normal', value: 70, color: '#22c55e' },
+          { label: 'Elevated', value: 20, color: '#eab308' },
+          { label: 'Spike', value: 100, color: '#ef4444' },
+        ],
+        metric: { val: '340%', label: 'Traffic Spike' },
+        confidence: '97.8%'
+      },
+      {
+        title: 'Support Ticket Outliers — This Week',
+        text: '47 tickets (12% above baseline) related to "payment processing" identified as statistically anomalous. Root cause analysis suggests correlation with the March 15 gateway update. Escalation recommended.',
+        bars: [
+          { label: 'Billing', value: 45, color: '#ef4444' },
+          { label: 'Login', value: 30, color: '#eab308' },
+          { label: 'Other', value: 25, color: '#22c55e' },
+        ],
+        metric: { val: '47', label: 'Outlier Tickets' },
+        confidence: '88.3%'
+      }
+    ]
+  },
+  nlq: {
+    queries: ['Why did Q3 sales dip in EMEA?', 'Which product has highest margin this year?', 'Compare team productivity across offices'],
+    results: [
+      {
+        title: 'Analysis: Q3 Sales Decline — EMEA Region',
+        text: 'Three primary factors explain the 8.2% Q3 dip in EMEA: (1) Currency headwinds from EUR/USD movement accounted for 3.1%, (2) Delayed enterprise renewals in DACH region (€420K pushed to Q4), (3) New competitor pricing in UK market captured ~2.4% pipeline share.',
+        bars: [
+          { label: 'FX', value: 38, color: '#ef4444' },
+          { label: 'Delays', value: 35, color: '#eab308' },
+          { label: 'Comp.', value: 27, color: '#0ea5e9' },
+        ],
+        metric: { val: '-8.2%', label: 'Revenue Impact' },
+        confidence: '92.4%'
+      },
+      {
+        title: 'Highest Margin Product — YTD Analysis',
+        text: 'Enterprise Analytics Suite leads with 78.3% gross margin ($2.1M revenue on $456K COGS). Key driver: high attach rate of AI add-ons (+$340/seat) with near-zero marginal cost. Runner-up: Professional tier at 71.2%.',
+        bars: [
+          { label: 'Enterp.', value: 78, color: '#00e5a0' },
+          { label: 'Pro', value: 71, color: '#0ea5e9' },
+          { label: 'Starter', value: 52, color: '#7c3aed' },
+        ],
+        metric: { val: '78.3%', label: 'Top Margin' },
+        confidence: '99.1%'
+      },
+      {
+        title: 'Team Productivity Comparison — All Offices',
+        text: 'Nairobi office leads productivity index at 94.2 (output/hour), followed by London (89.7) and Singapore (87.1). Nairobi\'s advantage correlates with flexible-hours policy adoption rate (92%) and async-first communication culture.',
+        bars: [
+          { label: 'Nairobi', value: 94, color: '#00e5a0' },
+          { label: 'London', value: 89, color: '#0ea5e9' },
+          { label: 'Singap.', value: 87, color: '#7c3aed' },
+        ],
+        metric: { val: '94.2', label: 'Top Index Score' },
+        confidence: '86.9%'
+      }
+    ]
+  }
+};
+
+function switchDemoTab(btn, tab) {
+  document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  currentDemoTab = tab;
+  const data = demoData[tab];
+  document.getElementById('demoInput').value = data.queries[0];
+  document.getElementById('demoResult').innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:180px;color:var(--text3);font-size:0.95rem;">Click <strong style="color:var(--accent);margin:0 6px;">Analyze</strong> to run the AI engine on sample data</div>';
+}
+
+function runDemo() {
+  const input = document.getElementById('demoInput').value.toLowerCase();
+  const data = demoData[currentDemoTab];
+  const resultEl = document.getElementById('demoResult');
+
+  // Show loading
+  resultEl.innerHTML = '<div class="demo-loading"><div class="spinner"></div></div>';
+
+  // Find best matching result
+  let bestIdx = 0;
+  let bestScore = 0;
+  data.queries.forEach((q, i) => {
+    const words = q.toLowerCase().split(' ');
+    let score = 0;
+    words.forEach(w => { if (input.includes(w)) score++; });
+    if (score > bestScore) { bestScore = score; bestIdx = i; }
+  });
+  const r = data.results[bestIdx];
+
+  setTimeout(() => {
+    resultEl.innerHTML = `
+      <div class="demo-insight">
+        <div class="demo-insight-header">
+          <div class="demo-insight-dot"></div>
+          <div class="demo-insight-title">${r.title}</div>
+          <span style="margin-left:auto;font-size:0.8rem;color:var(--accent);font-weight:600;">Confidence: ${r.confidence}</span>
+        </div>
+        <p>${r.text}</p>
+      </div>
+      <div class="demo-chart-grid">
+        <div class="demo-chart-card">
+          <h4>Distribution Breakdown</h4>
+          <div class="demo-bar-container">
+            ${r.bars.map(b => `
+              <div class="demo-bar-row">
+                <div class="demo-bar-label">${b.label}</div>
+                <div class="demo-bar" style="width:0%;background:${b.color};" data-width="${b.value}%"></div>
+                <span style="font-size:0.75rem;color:var(--text3);">${b.value}%</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="demo-chart-card">
+          <div class="demo-metric">
+            <div class="val">${r.metric.val}</div>
+            <div class="label">${r.metric.label}</div>
+          </div>
+        </div>
+      </div>
+    `;
+    // Animate bars
+    setTimeout(() => {
+      document.querySelectorAll('.demo-bar[data-width]').forEach(bar => {
+        bar.style.width = bar.dataset.width;
+      });
+    }, 50);
+  }, 1200);
+}
+
+// ===== SCROLL ANIMATIONS =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.feature-card, .pricing-card, .creator-card, .contact-grid, .cta-banner').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+});
+</script>
+</body>
+</html>
